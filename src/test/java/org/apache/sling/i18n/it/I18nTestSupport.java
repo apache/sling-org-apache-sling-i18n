@@ -27,6 +27,7 @@ import org.ops4j.pax.exam.options.extra.VMOption;
 import static org.apache.sling.testing.paxexam.SlingOptions.slingQuickstartOakTar;
 import static org.ops4j.pax.exam.CoreOptions.composite;
 import static org.ops4j.pax.exam.CoreOptions.junitBundles;
+import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
 import static org.ops4j.pax.exam.CoreOptions.options;
 import static org.ops4j.pax.exam.CoreOptions.vmOption;
 import static org.ops4j.pax.exam.cm.ConfigurationAdminOptions.factoryConfiguration;
@@ -53,6 +54,18 @@ public abstract class I18nTestSupport extends TestSupport {
                 newConfiguration("org.apache.sling.jcr.base.internal.LoginAdminWhitelist")
                         .put("whitelist.bundles.regexp", "PAXEXAM-PROBE-.*")
                         .asOption(),
+                mavenBundle()
+                        .groupId("org.apache.geronimo.specs")
+                        .artifactId("geronimo-json_1.1_spec")
+                        .version("1.5"),
+                mavenBundle()
+                        .groupId("org.apache.johnzon")
+                        .artifactId("johnzon-core")
+                        .versionAsInProject(),
+                mavenBundle()
+                        .groupId("org.apache.sling")
+                        .artifactId("org.apache.sling.commons.johnzon")
+                        .version("2.0.0"),
                 junitBundles(),
                 optionalRemoteDebug(),
                 optionalJacocoCommand());
