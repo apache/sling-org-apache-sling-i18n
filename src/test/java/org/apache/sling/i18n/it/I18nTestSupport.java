@@ -24,6 +24,7 @@ import org.ops4j.pax.exam.Option;
 import org.ops4j.pax.exam.options.ModifiableCompositeOption;
 import org.ops4j.pax.exam.options.extra.VMOption;
 
+import static org.apache.sling.testing.paxexam.SlingOptions.paxLoggingApi;
 import static org.apache.sling.testing.paxexam.SlingOptions.slingQuickstartOakTar;
 import static org.ops4j.pax.exam.CoreOptions.composite;
 import static org.ops4j.pax.exam.CoreOptions.junitBundles;
@@ -40,6 +41,7 @@ public abstract class I18nTestSupport extends TestSupport {
         return options(
                 baseConfiguration(),
                 quickstart(),
+                paxLoggingApi(),
                 // Sling I18N
                 testBundle("bundle.filename"),
                 factoryConfiguration("org.apache.sling.jcr.repoinit.RepositoryInitializer")
